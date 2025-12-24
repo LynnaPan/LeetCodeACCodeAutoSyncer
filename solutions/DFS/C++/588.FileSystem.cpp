@@ -75,9 +75,15 @@ public:
             dirNode = dirNode->children[dir];
         }
         vector<string> result;
-        for(auto& childNode : dirNode->children){
-            result.emplace_back(childNode.first);
+        if(dirNode->isFile){
+            result.emplace_back(dirs.back());
+        } else {
+            for(auto& childNode : dirNode->children){
+                result.emplace_back(childNode.first);
+            }
+            sort(result.begin(), result.end());
         }
+        
         return result;
     }
 
@@ -113,12 +119,14 @@ int main() {
     fileSystem.mkdir("/a/b/c");
     fileSystem.mkdir("/d/e/f");
 
-    fileSystem.addContentToFile("/a/b/c/d", "hello");
+    fileSystem.addContentToFile("/a/b/c/d.text", "hello");
     fileSystem.addContentToFile("/a.txt", "hello");
-    string content = fileSystem.readContentFromFile("/a/b/c/d");
-    cout << "Content of /a/b/c/d: " << content << endl;
 
-    dir = fileSystem.ls("/");
+    fileSystem.mkdir("/a/b/c/e");
+    string content = fileSystem.readContentFromFile("/a/b/c/d.text");
+    cout << "Content of /a/b/c/d.text: " << content << endl;
+
+    dir = fileSystem.ls("/a/b/c");
     cout << "Current path has: ";
     for(auto& s : dir){
         cout << s << " ";
