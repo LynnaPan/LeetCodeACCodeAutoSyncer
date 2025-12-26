@@ -1,100 +1,305 @@
-# LeetCode AC代码自动同步工具
+# LeetCode AC Code Auto-Sync Tool / LeetCode AC代码自动同步工具
 
-一个自动从 LeetCode 同步你已通过的题目代码到本地的工具，支持多语言、自动分类和断点续传。
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.7%2B-blue" alt="Python Version">
+  <img src="https://img.shields.io/badge/LeetCode-CN-blue" alt="LeetCode CN">
+  <img src="https://img.shields.io/badge/Multi-Language-green" alt="Multi Language">
+  <img src="https://img.shields.io/badge/自动同步-断点续传-orange" alt="Auto Sync">
+</p>
 
-## ✨ 功能特点
+## 🌐 English Version
 
-- **自动同步**：一键同步所有已通过的 LeetCode 题目
-- **多语言支持**：支持 Python、C++、Java、JavaScript 等多种语言
-- **智能分类**：按算法类型自动分类存储（数组、链表、动态规划等）
-- **中文友好**：自动获取中文题目标题和描述
-- **断点续传**：支持中断后继续同步，避免重复劳动
-- **防流控策略**：智能延迟和重试机制，避免被 LeetCode 限制访问
+### 📖 Introduction
+A powerful Python script that automatically downloads all your accepted LeetCode submissions from the Chinese platform (leetcode.cn). Organizes code by problem category and programming language, making it perfect for interview preparation and code review.
 
-## 📁 项目结构
+### ✨ Features
+- **🚀 Auto Sync**: One-click synchronization of all accepted LeetCode problems
+- **🌍 Multi-language Support**: Python, C++, Java, JavaScript, TypeScript, Go, Rust, Swift, Kotlin, Scala, Ruby
+- **📂 Smart Categorization**: Automatically organizes solutions by algorithm type (Array, LinkedList, Tree, DP, etc.)
+- **🇨🇳 Chinese Titles**: Fetches Chinese problem titles from leetcode.cn
+- **🔄 Resume Support**: Continue interrupted synchronization from where it stopped
+- **🛡️ Anti-throttling**: Intelligent delays and retry mechanisms to avoid rate limits
+- **📊 Statistics**: Shows detailed sync statistics upon completion
 
+### 📁 Generated Project Structure
 ```
 leetcode-solutions/
-├── solutions/                    # 同步的代码文件
-│   ├── 数组/
+├── solutions/
+│   ├── Array/
 │   │   ├── Python/
-│   │   │   ├── 1.两数之和.py
-│   │   │   └── 215.数组中的第K个最大元素.py
+│   │   │   ├── 1.Two Sum.py
+│   │   │   ├── 15.3Sum.py
+│   │   │   └── 215.Kth Largest Element in an Array.py
 │   │   ├── C++/
-│   │   │   └── 1.两数之和.cpp
 │   │   └── Java/
-│   │       └── 1.两数之和.java
-│   ├── 链表/
+│   ├── Linked List/
 │   │   ├── Python/
-│   │   │   └── 206.反转链表.py
+│   │   │   ├── 206.Reverse Linked List.py
+│   │   │   └── 21.Merge Two Sorted Lists.py
 │   │   └── C++/
-│   │       └── 206.反转链表.cpp
-│   └── 动态规划/
-│       ├── Python/
-│       │   └── 70.爬楼梯.py
-│       └── C++/
-│           └── 70.爬楼梯.cpp
-├── sync_leetcode_with_retry.py   # 主同步脚本
-├── cookie.txt                    # LeetCode登录凭证
-└── README.md                     # 项目说明
+│   │       └── 206.Reverse Linked List.cpp
+│   ├── Tree/
+│   │   ├── Python/
+│   │   │   ├── 94.Binary Tree Inorder Traversal.py
+│   │   │   └── 104.Maximum Depth of Binary Tree.py
+│   │   └── C++/
+│   │       └── 94.Binary Tree Inorder Traversal.cpp
+│   ├── Dynamic Programming/
+│   │   ├── Python/
+│   │   │   ├── 70.Climbing Stairs.py
+│   │   │   └── 121.Best Time to Buy and Sell Stock.py
+│   │   └── C++/
+│   │       └── 70.Climbing Stairs.cpp
+│   └── ...other categories
+├── sync_leetcodeac.py   # Main sync script
+├── cookie.txt           # LeetCode login credentials (DO NOT SHARE)
+├── .gitignore           # Git ignore rules
+└── README.md            # This documentation
 ```
 
-## 🚀 快速开始
+### 🚀 Quick Start
 
-### 1. 准备工作
-
-确保你的系统已安装：
+#### 1. Prerequisites
 - Python 3.7+
-- pip (Python包管理器)
+- LeetCode CN account (https://leetcode.cn)
 
-安装依赖：
+Install required packages:
 ```bash
 pip install requests
 ```
 
-### 2. 获取 LeetCode Cookie
+#### 2. Get LeetCode Cookie
+1. Login to [LeetCode CN](https://leetcode.cn/)
+2. Open Developer Tools (F12)
+3. Go to Network tab
+4. Refresh the page
+5. Find any request and copy the `Cookie` value from Request Headers
 
-1. 登录 [LeetCode 中文站](https://leetcode.cn/)
-2. 按 F12 打开开发者工具
-3. 进入 Network (网络) 标签页
-4. 刷新页面
-5. 复制任意请求的 Cookie 值
-
-### 3. 创建 Cookie 文件
-
-创建 `cookie.txt` 文件，将复制的 Cookie 粘贴进去：
-
-```
-LEETCODE_SESSION=你的session值;csrftoken=你的token值;
+#### 3. Create Cookie File
+Create `cookie.txt` in the project directory:
+```text
+LEETCODE_SESSION=your_session_id_here; csrftoken=your_csrf_token_here;
 ```
 
-**注意**：Cookie 是敏感信息，不要将其上传到公开仓库！
+**⚠️ Important**: Never commit this file to public repositories!
 
-### 4. 运行同步脚本
-
+#### 4. Run Sync Script
 ```bash
-python sync_leetcode_with_retry.py
+python sync_leetcodeac.py
 ```
 
-脚本会：
-1. 自动检测登录状态
-2. 获取你已通过的题目列表
-3. 按批次同步代码到本地
+The script will:
+1. ✅ Verify your cookie
+2. 📡 Fetch list of solved problems
+3. 💾 Download AC submissions for each problem
+4. 📂 Organize by category and language
+5. 📊 Show statistics upon completion
 
-## ⚙️ 配置选项
+### ⚙️ Configuration
+You can adjust these parameters in the script:
 
-你可以在脚本中调整以下参数：
+| Parameter | Description | Default |
+|-----------|-------------|---------|
+| `base_delay` | Base delay between requests (seconds) | 2 |
+| `max_retries` | Maximum retry attempts for failed requests | 3 |
+| `batch_size` | Number of problems to process before a long pause | 10 |
+
+### 📝 Generated Code File Format
+```python
+"""
+LeetCode 1. Two Sum
+
+🔗 https://leetcode.cn/problems/two-sum/
+🟢 Easy | 🏷️ Hash Table, Array
+💻 Language: Python | ⏱️ 40ms | 💾 15.2MB
+
+📌 Problem Description:
+Given an array of integers nums and an integer target...
+
+🎯 Solution Approach:
+- Use hash map to store number-index pairs
+- For each number, check if complement exists in map
+
+⚡ Time Complexity: O(n)
+💾 Space Complexity: O(n)
+
+🔄 Review History:
+- 2024-01-15 🟢 Auto-synced
+"""
+
+class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:
+        hashmap = {}
+        for i, num in enumerate(nums):
+            complement = target - num
+            if complement in hashmap:
+                return [hashmap[complement], i]
+            hashmap[num] = i
+```
+
+### 🔧 Advanced Usage
+
+#### Manual Resume Point
+```python
+# In the script, you can modify:
+sync.sync_with_resume(solved_problems, resume_from=100)  # Start from problem 101
+```
+
+#### Sync Only Specific Problems
+```python
+# Modify get_solved_problems() to filter problems
+# Or manually create a list of specific slugs
+specific_problems = [
+    {'slug': 'two-sum', 'title': 'Two Sum', 'frontend_id': '1', 'difficulty': '🟢'},
+    # ... add more
+]
+```
+
+### 📊 Expected Output
+```
+✅ Cookie加载成功
+📡 获取已解决的题目列表...
+✅ 找到 156 个已解决的题目
+🚀 开始同步AC代码... (从第 1 题开始)
+📥 处理 (1/156): 两数之和
+  ✅ 保存 Python: 1.两数之和.py
+  ✅ 保存 C++: 1.两数之和.cpp
+📥 处理 (2/156): 两数相加
+  ✅ 保存 Python: 2.两数相加.py
+⏳ 处理了 10 个题目，休息 12.3 秒避免流控...
+...
+📊 同步完成统计:
+📁 总文件数: 156
+  Python: 120 个
+  C++: 36 个
+🔧 总请求数: 428
+🎉 同步结束!
+```
+
+### 🐛 Troubleshooting
+
+#### Common Issues:
+1. **"Cookie加载成功" but no problems found**
+   - Check if you're logged in at leetcode.cn
+   - Cookie may have expired - get a fresh one
+
+2. **"被限流，等待后重试..." (Rate limited)**
+   - Script automatically handles this with exponential backoff
+   - Increase `base_delay` if happening frequently
+
+3. **"未找到AC代码" for specific problems**
+   - Ensure you have accepted submissions for that problem
+   - Some problems may only have submissions in specific languages
+
+4. **Script stops after ~40 problems**
+   - This is LeetCode's anti-scraping protection
+   - The script includes resuming capability - just run it again
+
+#### Performance Tips:
+- Increase `base_delay` if experiencing frequent rate limiting
+- Run during off-peak hours (late night or early morning)
+- Consider syncing in multiple sessions with different cookie values
+
+---
+
+## 🇨🇳 中文版本
+
+### 📖 项目介绍
+一个强大的Python脚本，自动从LeetCode中文站(leetcode.cn)下载所有已通过的题目代码。按照算法分类和编程语言智能整理代码，非常适合面试复习和代码回顾。
+
+### ✨ 功能特点
+- **🚀 自动同步**: 一键同步所有已通过的LeetCode题目
+- **🌍 多语言支持**: Python、C++、Java、JavaScript、TypeScript、Go、Rust、Swift、Kotlin、Scala、Ruby
+- **📂 智能分类**: 按算法类型自动分类存储（数组、链表、树、动态规划等）
+- **🇨🇳 中文标题**: 自动获取中文题目标题
+- **🔄 断点续传**: 支持中断后继续同步
+- **🛡️ 防流控策略**: 智能延迟和重试机制，避免被限制访问
+- **📊 统计信息**: 同步完成后显示详细统计
+
+### 📁 生成的项目结构
+```
+leetcode-solutions/
+├── solutions/
+│   ├── 数组/
+│   │   ├── Python/
+│   │   │   ├── 1.两数之和.py
+│   │   │   ├── 15.三数之和.py
+│   │   │   └── 215.数组中的第K个最大元素.py
+│   │   ├── C++/
+│   │   └── Java/
+│   ├── 链表/
+│   │   ├── Python/
+│   │   │   ├── 206.反转链表.py
+│   │   │   └── 21.合并两个有序链表.py
+│   │   └── C++/
+│   │       └── 206.反转链表.cpp
+│   ├── 二叉树/
+│   │   ├── Python/
+│   │   │   ├── 94.二叉树的中序遍历.py
+│   │   │   └── 104.二叉树的最大深度.py
+│   │   └── C++/
+│   │       └── 94.二叉树的中序遍历.cpp
+│   ├── 动态规划/
+│   │   ├── Python/
+│   │   │   ├── 70.爬楼梯.py
+│   │   │   └── 121.买卖股票的最佳时机.py
+│   │   └── C++/
+│   │       └── 70.爬楼梯.cpp
+│   └── ...其他分类
+├── sync_leetcodeac.py   # 主同步脚本
+├── cookie.txt           # LeetCode登录凭证（切勿分享）
+├── .gitignore           # Git忽略规则
+└── README.md            # 本文档
+```
+
+### 🚀 快速开始
+
+#### 1. 环境准备
+- Python 3.7+
+- LeetCode中文站账号 (https://leetcode.cn)
+
+安装所需包：
+```bash
+pip install requests
+```
+
+#### 2. 获取LeetCode Cookie
+1. 登录 [LeetCode中文站](https://leetcode.cn/)
+2. 按F12打开开发者工具
+3. 进入Network（网络）标签页
+4. 刷新页面
+5. 找到任意请求，复制Request Headers中的`Cookie`值
+
+#### 3. 创建Cookie文件
+在项目目录创建`cookie.txt`：
+```text
+LEETCODE_SESSION=你的session值; csrftoken=你的csrf令牌值;
+```
+
+**⚠️ 重要**: 切勿将此文件提交到公开仓库！
+
+#### 4. 运行同步脚本
+```bash
+python sync_leetcodeac.py
+```
+
+脚本将：
+1. ✅ 验证Cookie
+2. 📡 获取已解决题目列表
+3. 💾 下载每个题目的AC提交
+4. 📂 按分类和语言整理
+5. 📊 显示完成统计
+
+### ⚙️ 配置选项
+可以在脚本中调整以下参数：
 
 | 参数 | 说明 | 默认值 |
 |------|------|--------|
 | `base_delay` | 基础请求延迟（秒） | 2 |
 | `max_retries` | 最大重试次数 | 3 |
-| `batch_size` | 每批处理题目数 | 10 |
+| `batch_size` | 每处理多少个题目后长暂停 | 10 |
 
-## 📝 代码文件格式
-
-同步的每个代码文件都会包含详细的头部注释：
-
+### 📝 生成的代码文件格式
 ```python
 """
 LeetCode 1. 两数之和
@@ -107,105 +312,141 @@ LeetCode 1. 两数之和
 给定一个整数数组 nums 和一个整数目标值 target...
 
 🎯 解题思路:
-- 
+- 使用哈希表存储数值-索引对
+- 遍历数组，检查补数是否在哈希表中
 
-⚡ 时间复杂度: O()
-💾 空间复杂度: O()
+⚡ 时间复杂度: O(n)
+💾 空间复杂度: O(n)
 
 🔄 复习记录:
 - 2024-01-15 🟢 自动同步
 """
 
-# 你的AC代码...
+class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:
+        hashmap = {}
+        for i, num in enumerate(nums):
+            complement = target - num
+            if complement in hashmap:
+                return [hashmap[complement], i]
+            hashmap[num] = i
 ```
 
-## 🔄 断点续传
+### 🔧 高级用法
 
-如果同步过程中断：
-- 脚本会自动保存进度到 `sync_progress.txt`
-- 下次运行时会从上次中断的地方继续
-- 完成同步后进度文件会自动删除
-
-手动继续同步：
+#### 手动指定恢复点
 ```python
-# 在脚本中调用
-sync.sync_with_resume(solved_problems, resume_from=50)  # 从第51题开始
+# 在脚本中可以修改：
+sync.sync_with_resume(solved_problems, resume_from=100)  # 从第101题开始
 ```
 
-## 📊 算法分类
-
-脚本支持以下算法分类：
-
-| 分类 | 包含标签 |
-|------|----------|
-| 数组 | array, hash-table |
-| 链表 | linked-list |
-| 二叉树 | tree |
-| 动态规划 | dynamic-programming |
-| DFS | depth-first-search |
-| BFS | breadth-first-search |
-| 二分查找 | binary-search |
-| 栈/队列 | stack, queue |
-| 堆 | heap |
-| 字符串 | string |
-| 数学 | math |
-| 其他 | 未匹配标签的题目 |
-
-## 🛠️ 常见问题
-
-### Q1: Cookie 无效怎么办？
-A: Cookie 会过期，请重新获取并更新 `cookie.txt`。
-
-### Q2: 同步速度太慢？
-A: 可以适当减少 `base_delay` 值，但要注意避免被 LeetCode 限制。
-
-### Q3: 某些题目没有同步成功？
-A: 检查 LeetCode 上该题目是否有 AC 提交记录。如果是新做的题目，需要确保已提交并通过。
-
-### Q4: 如何只同步特定语言？
-A: 可以修改脚本中的 `get_ac_submissions` 方法，过滤掉不需要的语言。
-
-## 📈 同步统计
-
-每次同步完成后会显示统计信息：
+#### 只同步特定题目
+```python
+# 修改get_solved_problems()来筛选题目
+# 或手动创建特定题目列表
+specific_problems = [
+    {'slug': 'two-sum', 'title': '两数之和', 'frontend_id': '1', 'difficulty': '🟢'},
+    # ... 添加更多
+]
 ```
+
+### 📊 预期输出
+```
+✅ Cookie加载成功
+📡 获取已解决的题目列表...
+✅ 找到 156 个已解决的题目
+🚀 开始同步AC代码... (从第 1 题开始)
+📥 处理 (1/156): 两数之和
+  ✅ 保存 Python: 1.两数之和.py
+  ✅ 保存 C++: 1.两数之和.cpp
+📥 处理 (2/156): 两数相加
+  ✅ 保存 Python: 2.两数相加.py
+⏳ 处理了 10 个题目，休息 12.3 秒避免流控...
+...
 📊 同步完成统计:
 📁 总文件数: 156
   Python: 120 个
   C++: 36 个
 🔧 总请求数: 428
+🎉 同步结束!
 ```
 
-## 🔧 高级用法
+### 🐛 故障排除
 
-### 分批同步
-```python
-# 先同步前50题
-solved = sync.get_solved_problems()
-sync.sync_with_resume(solved[:50], 0)
+#### 常见问题：
+1. **"Cookie加载成功"但找不到题目**
+   - 检查是否已在leetcode.cn登录
+   - Cookie可能已过期 - 获取新的Cookie
 
-# 再同步后面的
-sync.sync_with_resume(solved[50:], 50)
+2. **"被限流，等待后重试..."**
+   - 脚本会自动处理，使用指数退避策略
+   - 如果频繁出现，可增加`base_delay`值
+
+3. **特定题目"未找到AC代码"**
+   - 确保该题目有已通过的提交
+   - 有些题目可能只在特定语言中有提交
+
+4. **脚本在~40个题目后停止**
+   - 这是LeetCode的反爬虫保护
+   - 脚本支持断点续传 - 只需再次运行即可
+
+#### 性能优化建议：
+- 如果频繁被限流，增加`base_delay`值
+- 在非高峰时段运行（深夜或清晨）
+- 考虑使用不同的Cookie值分多次同步
+
+### 🔄 Git上传到GitHub
+
+#### 首次上传：
+```bash
+# 1. 初始化本地仓库
+git init
+
+# 2. 创建.gitignore避免上传敏感文件
+echo "cookie.txt" > .gitignore
+echo "sync_progress.txt" >> .gitignore
+echo "__pycache__/" >> .gitignore
+echo "*.pyc" >> .gitignore
+
+# 3. 添加文件
+git add .
+
+# 4. 提交
+git commit -m "初始提交: LeetCode刷题记录"
+
+# 5. 连接到GitHub仓库（先在GitHub上创建）
+git remote add origin https://github.com/你的用户名/leetcode-solutions.git
+
+# 6. 推送
+git push -u origin main
 ```
 
-### 自定义分类规则
-修改 `get_category` 方法中的 `category_map` 字典来自定义分类规则。
+#### 后续更新：
+```bash
+# 运行同步脚本获取新题目
+python sync_leetcodeac.py
 
-### 扩展支持的语言
-修改 `detect_language` 方法中的 `lang_map` 字典来支持更多编程语言。
+# 查看更改
+git status
 
-## 🤝 贡献
+# 添加更改
+git add .
 
-欢迎提交 Issue 和 Pull Request 来改进这个工具！
+# 提交
+git commit -m "更新: $(date +'%Y-%m-%d')"
 
-## ⚠️ 免责声明
+# 推送
+git push
+```
 
-本工具仅用于个人学习目的，请遵守 LeetCode 的使用条款。建议不要频繁同步，以免给 LeetCode 服务器带来不必要的负担。
+## 📄 许可证 / License
+MIT License - 详见LICENSE文件
 
-## 📄 许可证
-
-MIT License
+## 🤝 贡献 / Contributing
+欢迎提交Issue和Pull Request！无论是功能建议、Bug报告还是代码改进，都热烈欢迎。
 
 ---
 
-**提示**：定期同步你的 LeetCode 代码，建立个人刷题仓库，面试复习时更有信心！
+<p align="center">
+  祝刷题愉快！Happy Coding! 🚀
+</p>
